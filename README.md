@@ -45,13 +45,13 @@ unified categories; ~6.5k products with an active discount.
 
 ```bash
 npm install
-npm run scrape   # both stores + merge (~5 min first time, faster after — silpo details are cached)
+npm run scrape   # both stores + merge (~5 min cold)
 npm run dev      # http://localhost:5173
-npm test         # unit tests for the fuzzy search engine
+npm test         # fuzzy search
 ```
 
-Individual steps: `npm run scrape:auchan`, `npm run scrape:silpo`,
-`npm run build:data` (merge only — fast, no network).
+Refresh separately: `npm run scrape:auchan`, `npm run scrape:silpo`, `npm run build:data` (offline merge).
+For live order candidates, skip the scrape: `node scraper/order-prep.mjs --help`.
 
 ## Build / deploy
 
