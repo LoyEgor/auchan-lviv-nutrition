@@ -1,0 +1,11 @@
+{
+  "store": "48246409",
+  "needs": [
+    { "id": "buckwheat", "terms": ["гречка"], "kcal": { "min": 300, "max": 360, "target": 330 }, "limit": 3 },
+    { "id": "chicken-fillet", "terms": ["філе куряче"], "kcal": { "min": 90, "max": 130, "target": 110 }, "limit": 3 },
+    { "id": "kefir", "terms": ["кефір 1%"], "kcal": { "max": 50 }, "limit": 3 },
+    { "id": "cottage-cheese", "terms": ["сир кисломолочний 5%"], "kcal": { "min": 100, "max": 140, "target": 120 }, "limit": 3 },
+    { "id": "oats", "terms": ["вівсяні пластівці"], "kcal": { "min": 330, "max": 390 }, "limit": 3 },
+    { "id": "eggs", "terms": ["яйця курячі"], "limit": 3 }
+  ]
+}

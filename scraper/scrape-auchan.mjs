@@ -8,30 +8,16 @@
 // No external deps: relies on Node 18+ global fetch. Run: `node scraper/scrape-auchan.mjs`.
 
 import { join } from "node:path";
-import { RAW_DIR, fetchJson, num, pool, sleep, writeJson } from "./lib.mjs";
+import { RAW_DIR, fetchJson, pool, sleep, writeJson } from "./lib.mjs";
+import { AUCHAN_STORE_ID as STORE_ID, ZAKAZ_HEADERS as HEADERS, ZAKAZ_MAX_PER_PAGE as PER_PAGE, nutrition, pickImage, prices, zakazBase } from "./zakaz.mjs";
 
-const STORE_ID = "48246409"; // Auchan Lviv DRIVE
-const BASE = `https://stores-api.zakaz.ua/stores/${STORE_ID}`;
-const HEADERS = {
-  "Accept-Language": "uk",
-  "User-Agent":
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-};
-const PER_PAGE = 100; // API rejects per_page > 100 with HTTP 400
+const BASE = zakazBase(STORE_ID);
 // zakaz.ua throttles (HTTP 429) GitHub runner IPs; 6 parallel pagers tripped it
 // on most runs. 3 keeps a full run at a few minutes.
 const CONCURRENCY = 3;
 // Pause before re-trying the categories that still failed, so the throttle
 // window can close.
 const RETRY_PAUSE_MS = 90_000;
-
-// Energy may rarely come as kJ — normalize to kcal.
-function energyKcal(s) {
-  const n = num(s);
-  if (n == null) return null;
-  if (/kj|кдж/i.test(String(s)) && !/kcal|ккал/i.test(String(s))) return Math.round((n / 4.184) * 10) / 10;
-  return n;
-}
 
 // Build id -> {path, topId, topTitle} for every node in the tree.
 function buildCatMap(nodes, trail, topId, topTitle, map) {
@@ -45,19 +31,6 @@ function buildCatMap(nodes, trail, topId, topTitle, map) {
       buildCatMap(n.children, path, tId, tTitle, map);
     }
   }
-}
-
-function pickImage(img) {
-  if (!img || typeof img !== "object") return null;
-  return (
-    img.s200x200 ||
-    img.s350x350 ||
-    img.s464x464 ||
-    img.main ||
-    img.normal ||
-    Object.values(img).find((v) => typeof v === "string" && v.startsWith("http")) ||
-    null
-  );
 }
 
 async function run() {
@@ -86,28 +59,20 @@ async function run() {
       if (!results.length) break;
       for (const p of results) {
         totalSeen++;
-        const nf = p.nutrition_facts || {};
-        const kcal = energyKcal(nf.ingredient_energy);
-        const protein = num(nf.ingredient_protein);
-        const fat = num(nf.ingredient_fat);
-        const carbs = num(nf.ingredient_carbohydrates);
+        const { kcal, protein, fat, carbs } = nutrition(p);
         // Keep only food with at least one nutrient value.
         if (kcal == null && protein == null && fat == null && carbs == null) continue;
         if (byEan.has(p.ean)) continue;
         const info = catMap.get(p.category_id) ||
           catMap.get(p.parent_category_id) || { path: [top.title], topId: top.id, topTitle: top.title };
-        const discounted =
-          p.discount?.status === true &&
-          typeof p.discount.old_price === "number" &&
-          typeof p.price === "number" &&
-          p.discount.old_price > p.price;
+        const { price, oldPrice } = prices(p);
         byEan.set(p.ean, {
           id: p.ean,
           title: p.title,
           top: { id: info.topId || top.id, title: info.topTitle || top.title },
           path: info.path.join(" / "),
-          price: typeof p.price === "number" ? p.price / 100 : null,
-          oldPrice: discounted ? p.discount.old_price / 100 : null,
+          price,
+          oldPrice,
           weight: p.weight ?? null,
           volume: p.volume ?? null,
           unit: p.unit ?? null,
