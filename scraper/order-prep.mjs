@@ -42,7 +42,8 @@ operator session does, after this lookup):
      store one in plaintext; stop and hand over for any human-owned factor (OTP, SMS, captcha).
   2. Check address-specific delivery slots first, and again at confirmation.
   3. Reuse one session; apply all cart edits as one batch, then read the cart back once
-     and compare it with this tool's candidates (price, pack, stock).
+     and compare it with this tool's candidates (price, pack, stock) — scraper/cart-plan.mjs
+     plans that batch from this output (--catalog) and verifies the final read-back.
   4. Order history: only when asked, compare all accessible orders by item frequency and
      typical quantity; never silently treat the last order as the history.
 `;

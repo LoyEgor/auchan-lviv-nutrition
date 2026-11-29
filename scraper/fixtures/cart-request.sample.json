@@ -1,0 +1,10 @@
+{
+  "id": "sample-edits",
+  "edits": [
+    { "op": "set", "sku": "37815", "quantity": 1, "unit": "pcs" },
+    { "op": "remove", "sku": "675221" },
+    { "op": "set", "sku": "958475", "quantity": 600, "unit": "g" },
+    { "op": "set", "sku": "485571", "quantity": 2, "unit": "pcs" },
+    { "op": "set", "sku": "278297", "quantity": 1, "unit": "pcs" }
+  ]
+}

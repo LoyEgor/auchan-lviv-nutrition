@@ -1,0 +1,17 @@
+{
+  "kind": "cart",
+  "source": "fixture",
+  "capturedAt": "2026-11-29T00:00:00.000Z",
+  "selectedSlotId": "slot-a",
+  "slots": [
+    { "id": "slot-a", "date": "2026-12-01", "window": "10:00-12:00", "available": true },
+    { "id": "slot-b", "date": "2026-12-01", "window": "12:00-14:00", "available": false }
+  ],
+  "lines": [
+    { "sku": "37815", "title": "Крупа гречана Хуторок 800г", "unit": "pcs", "qty": 2, "price": 93.5, "stock": "in_stock" },
+    { "sku": "278297", "title": "Кефір Радимо 1% 400г", "unit": "pcs", "qty": 1, "price": 26, "stock": "in_stock" },
+    { "sku": "958475", "title": "М'ясо стегна куряче Супер Філео охолоджене ~1,1кг", "unit": "kg", "qty": 1.1, "price": 225, "stock": "running_out", "step": 0.1 },
+    { "sku": "675221", "title": "Яйця курячі Auchan С0 10шт", "unit": "pcs", "qty": 1, "price": 71.9, "stock": "low_stock" },
+    { "sku": "833477", "title": "Сир кисломолочний Радимо 5% 180г", "unit": "pcs", "qty": 2, "price": 49.9, "stock": "in_stock" }
+  ]
+}

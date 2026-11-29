@@ -1,0 +1,21 @@
+{
+  "needs": [
+    {
+      "id": "oats",
+      "candidates": [
+        {
+          "sku": "485571",
+          "ean": null,
+          "title": "Пластівці вівсяні Сквирянка 400г",
+          "unit": "pcs",
+          "pack": { "weightG": 400, "volumeMl": null, "bundle": 1, "min": 1, "step": 1 },
+          "price": 55.1,
+          "kcal": 381,
+          "stock": "in_stock",
+          "inStock": true,
+          "cart": true
+        }
+      ]
+    }
+  ]
+}
